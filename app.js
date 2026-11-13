@@ -46,12 +46,12 @@
     return `<button class="card" data-id="${b.id}" style="--c:${c}">
       <span class="num">${pad(b.id)}</span>
       <span class="stars" title="${esc(EV[b.evidencia].nombre)}">${EV[b.evidencia].estrellas}</span>
-      <div class="spr">${b.emoji}</div>
+      <div class="spr">${sprite(b)}</div>
       <h3>${esc(b.nombre)}</h3>
       <div class="alias">${esc(b.alias)}</div>
       <div class="types">
         <span class="t ${b.gram}">Gram ${b.gram==='neg'?'−':'+'}</span>
-        <span class="t cx">${esc(CX[b.complejo].nombre.replace('Complejo ',''))}</span>
+        <span class="t cxt">${esc(CX[b.complejo].nombre.replace('Complejo ',''))}</span>
         <span class="t o2">${esc(b.o2)}</span>
       </div></button>`;
   }
@@ -71,7 +71,7 @@
     sheet.style.setProperty('--c', c);
     sheet.innerHTML = `
       <div class="sheet-head">
-        <div class="spr" style="--c:${c}">${b.emoji}</div>
+        <div class="spr" style="--c:${c}">${sprite(b)}</div>
         <div><span class="num">${pad(b.id)} · ${EV[b.evidencia].estrellas} ${esc(EV[b.evidencia].nombre)}</span>
           <h2>${esc(b.nombre)}</h2><div class="alias">${esc(b.alias)}</div></div>
         <button class="close" aria-label="Cerrar">✕</button>
@@ -132,8 +132,8 @@
       return `<tr><th>${t}</th><td class="${same?'same':'diff'}">${esc(va)}</td><td class="${same?'same':'diff'}">${esc(vb)}</td></tr>`;
     }).join('');
     $('#cmp-out').innerHTML = `<table class="cmp-table"><thead><tr><th></th>
-      <th style="color:${CX[a.complejo].color}">${a.emoji} ${esc(a.nombre)}</th>
-      <th style="color:${CX[b.complejo].color}">${b.emoji} ${esc(b.nombre)}</th></tr></thead><tbody>${rows}</tbody></table>`;
+      <th style="color:${CX[a.complejo].color}"><span class="mini">${sprite(a)}</span>${esc(a.nombre)}</th>
+      <th style="color:${CX[b.complejo].color}"><span class="mini">${sprite(b)}</span>${esc(b.nombre)}</th></tr></thead><tbody>${rows}</tbody></table>`;
   }
   $('#cmpA').addEventListener('change', renderCmp); $('#cmpB').addEventListener('change', renderCmp);
 
@@ -150,7 +150,7 @@
     const v = CX[k];
     const mem = MIEMBROS[k].map(([m,id]) => {
       const hit = id && byId(id);
-      return hit ? `<button class="mem" data-id="${hit.id}">${hit.emoji} ${esc(m)} ›</button>` : `<span class="mem">${esc(m)}</span>`;
+      return hit ? `<button class="mem" data-id="${hit.id}"><span class="mini">${sprite(hit)}</span>${esc(m)} ›</button>` : `<span class="mem">${esc(m)}</span>`;
     }).join('');
     return `<div class="cx" style="--c:${v.color}"><h3 style="color:${v.color}">${esc(v.nombre)}</h3><p>${esc(v.desc)}</p>${mem}</div>`;
   }
