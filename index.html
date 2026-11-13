@@ -5,63 +5,74 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PerioDex</title>
 <meta name="description" content="Pokédex de bacterias periodontales para estudiar el Tema 3 de Periodoncia: etiología de la enfermedad periodontal.">
-<style>
-:root{
-  --shell:#d42a2a; --shell-dark:#9c1717; --shell-light:#f05454;
-  --bg:#1b1d24; --screen:#f4f6f1; --screen-2:#e7ebe2; --ink:#1d2321; --muted:#5d6762;
-  --line:#c9d0c6; --card:#ffffff; --accent:#2f7bd8; --good:#2e9d57; --warn:#e0a100;
-  --rojo:#d93636; --naranja:#ee8a1c; --verde:#3a9d4a; --amarillo:#e4c21a; --violeta:#8b44b5; --gris:#7b8790; --azul:#3570c8;
-  --gneg:#e0569b; --gpos:#6b55c9;
-  --radius:14px;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --screen:#1f2522; --screen-2:#28302c; --ink:#e7ede8; --muted:#a3b0a8; --line:#3a4540; --card:#2a322e; --bg:#0e0f13;
-  }
-}
-:root[data-theme="dark"]{
-  --screen:#1f2522; --screen-2:#28302c; --ink:#e7ede8; --muted:#a3b0a8; --line:#3a4540; --card:#2a322e; --bg:#0e0f13;
-}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
-button{font:inherit;color:inherit;cursor:pointer}
-.dex{max-width:1100px;margin:0 auto;padding:16px}
-/* ----- shell header ----- */
-.top{background:linear-gradient(180deg,var(--shell-light),var(--shell) 40%,var(--shell-dark));border-radius:22px 22px 0 0;padding:16px 18px 22px;position:relative;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18)}
-.lights{display:flex;align-items:center;gap:12px}
-.lens{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bfe6ff,#3aa0ff 40%,#1360b8 75%);border:5px solid #fff;box-shadow:0 0 0 3px #222,0 0 18px rgba(80,170,255,.7);flex:none;animation:pulse 3.5s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 3px #222,0 0 4px rgba(80,170,255,.2)}}
-.dot{width:14px;height:14px;border-radius:50%;border:2px solid #222}
-.d1{background:#ff4b4b}.d2{background:#ffd23f}.d3{background:#4bd66a}
-.brand{margin-left:auto;text-align:right;color:#fff}
-.brand h1{margin:0;font-size:26px;letter-spacing:.06em;font-weight:900;text-shadow:2px 2px 0 rgba(0,0,0,.25)}
-.brand p{margin:0;font-size:12px;opacity:.9}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
-.tab{background:rgba(0,0,0,.22);border:0;color:#fff;padding:8px 12px;border-radius:999px;font-weight:600;font-size:14px}
-.tab[aria-selected="true"]{background:#fff;color:var(--shell-dark)}
-.body{background:var(--shell);border-radius:0 0 22px 22px;padding:0 14px 16px}
-.screen{background:var(--screen);border-radius:12px;border:6px solid #2a2a2a;min-height:60vh;padding:16px;box-shadow:inset 0 2px 8px rgba(0,0,0,.25)}
-.view{display:none}.view.on{display:block}
-/* ----- toolbar ----- */
-.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
-.search{flex:1 1 220px;min-width:0;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:2px solid var(--line);background:var(--card);padding:5px 10px;border-radius:999px;font-size:13px;font-weight:600}
-.chip.on{border-color:var(--ink);background:var(--ink);color:var(--screen)}
-.chip .sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
-.label{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-right:2px}
-/* ----- grid ----- */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
-.card{background:var(--card);border-radius:var(--radius);border:2px solid var(--line);padding:10px;text-align:left;position:relative;overflow:hidden;transition:transform .15s,border-color .15s}
-.card:hover{transform:translateY(-3px);border-color:var(--c)}
-.card .num{font-family:ui-monospace,monospace;color:var(--muted);font-size:12px;font-weight:700}
-.card .spr{height:96px;display:flex;align-items:center;justify-content:center;border-radius:10px;margin:4px 0 6px;background:radial-gradient(circle,color-mix(in srgb,var(--c) 22%,transparent),transparent 70%)}
-.card h3{margin:0;font-size:15px;line-height:1.2}
-.card .alias{font-size:12px;color:var(--muted);font-style:italic}
-.card .stars{position:absolute;top:8px;right:10px;font-size:12px;color:var(--warn)}
-.types{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
-.t{font-size:11px;font-weight:800;color:#fff;padding:2px 7px;border-radius:6px;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
-.t.gneg{background:var(--gneg)}.t.gpos{background:var(--gpos)}
-.t.ana{background:#37474f}.t.cap{background:#0f8b8d}.t.fac{background:#5d7f2f}.t.na{background:var(--gris)}
-.t.mov{background:#1e88e5}.t.inm{background:#8d
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="dex">
+  <header class="top">
+    <div class="lights">
+      <div class="lens"></div>
+      <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+      <div class="brand"><h1>PERIODEX</h1><p>Tema 3 · Etiología de la enfermedad periodontal</p></div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab" role="tab" data-view="dex" aria-selected="true">Pokédex</button>
+      <button class="tab" role="tab" data-view="cmp" aria-selected="false">Comparar</button>
+      <button class="tab" role="tab" data-view="cx" aria-selected="false">Complejos</button>
+      <button class="tab" role="tab" data-view="temas" aria-selected="false">Teoría</button>
+      <button class="tab" role="tab" data-view="quiz" aria-selected="false">Quiz</button>
+    </nav>
+  </header>
+
+  <div class="body">
+    <main class="screen">
+
+      <section id="view-dex" class="view on">
+        <div class="toolbar">
+          <input id="q" class="search" type="search" placeholder="Buscar: gingipaína, estrella, GUN, capa S…">
+        </div>
+        <div class="toolbar">
+          <span class="label">Complejo</span>
+          <div class="chips" id="f-cx"></div>
+        </div>
+        <div class="toolbar">
+          <span class="label">Evidencia</span>
+          <div class="chips" id="f-ev"></div>
+          <span class="label">Gram</span>
+          <div class="chips" id="f-gram"></div>
+        </div>
+        <div id="grid" class="grid"></div>
+      </section>
+
+      <section id="view-cmp" class="view">
+        <p class="label">Elige dos microorganismos. Las filas resaltadas en amarillo son las diferencias.</p>
+        <div class="cmp-pick"><select id="cmpA"></select><select id="cmpB"></select></div>
+        <div id="cmp-out"></div>
+      </section>
+
+      <section id="view-cx" class="view">
+        <p class="label">Complejos microbianos de Socransky (1998)</p>
+        <div id="cx-grid" class="cx-grid"></div>
+      </section>
+
+      <section id="view-temas" class="view">
+        <div id="temas"></div>
+      </section>
+
+      <section id="view-quiz" class="view">
+        <div id="quiz" class="qbox"></div>
+      </section>
+
+    </main>
+    <p class="foot">Pulsa una ficha para ver su rasgo único, los criterios de Socransky y los factores de virulencia.</p>
+  </div>
+</div>
+
+<div id="modal" class="modal" role="dialog" aria-modal="true">
+  <div id="sheet" class="sheet"></div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
